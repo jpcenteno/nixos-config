@@ -64,6 +64,13 @@
                 ];
                 text = builtins.readFile ./switch-window.sh;
               };
+
+              playerctl =
+                args:
+                let
+                  cmd = [ (lib.getExe pkgs.playerctl) ] ++ args;
+                in
+                action "spawn" cmd;
             in
             {
               # Application launching:
@@ -149,6 +156,27 @@
               "XF86AudioRaiseVolume" = wpctl-set-volume "5%+";
               "XF86AudioLowerVolume" = wpctl-set-volume "5%-";
               "Shift+XF86AudioLowerVolume" = wpctl-set-volume "0";
+
+              "XF86AudioPlay" = playerctl [ "play-pause" ];
+
+              "XF86AudioPause" = playerctl [ "play-pause" ];
+
+              "XF86AudioPrev" = playerctl [ "previous" ];
+
+              "XF86AudioNext" = playerctl [ "next" ];
+
+              "Shift+XF86AudioPlay" = playerctl [ "stop" ];
+              "Shift+XF86AudioPause" = playerctl [ "stop" ];
+
+              "Shift+XF86AudioPrev" = playerctl [
+                "position"
+                "5-"
+              ];
+
+              "Shift+XF86AudioNext" = playerctl [
+                "position"
+                "5+"
+              ];
 
               # Brightness
               "XF86MonBrightnessUp" = brightness-action "+5%";
